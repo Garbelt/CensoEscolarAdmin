@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#145c3b">
+<title>Censo Escolar 2026-2027 | Administrador general</title>
+<style>
+:root{--navy:#183b63;--blue:#2877b8;--green:#145c3b;--green2:#16834f;--ink:#263548;--muted:#68788b;--line:#222;--bg:#f2f5f9;--white:#fff;--red:#a11b1b;--shadow:0 8px 26px #183b6310}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px Arial,Helvetica,sans-serif}
+header{background:linear-gradient(115deg,#183b63,#245681);color:white;padding:22px max(18px,calc((100% - 1200px)/2))}
+header h1{margin:0;font-size:23px;letter-spacing:.5px}header p{margin:6px 0 0;color:#d6e4f2}
+main{width:min(1200px,calc(100% - 28px));margin:22px auto 44px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:22px;box-shadow:var(--shadow);margin-bottom:16px}
+.login{max-width:440px;margin:7vh auto;padding:28px}.brand{display:flex;gap:12px;align-items:center;margin-bottom:22px}.mark{width:48px;height:48px;border-radius:13px;background:#e5f5eb;color:var(--green);display:grid;place-items:center;font-size:22px;font-weight:800}.brand strong{display:block;color:var(--green);font-size:18px}
+h2{font-size:21px;color:#203d5b;margin:0 0 8px}h3{font-size:16px;color:#234563;margin:14px 0 8px}
+.muted{color:var(--muted);line-height:1.5}.field{margin:12px 0}label{display:block;font-size:12px;font-weight:bold;color:#526b5a;margin-bottom:6px}
+input,select{font:inherit;width:100%;padding:11px;border:1px solid #cbded1;border-radius:8px;background:#fff;color:var(--ink)}
+button{border:0;border-radius:9px;padding:11px 15px;font-weight:700;cursor:pointer;background:#e8f0ea;color:#234563;font-size:13px}
+button.primary{background:var(--blue);color:#fff}button.dark{background:var(--navy);color:#fff}button.outline{background:white;border:1px solid #cbded1;color:var(--green)}button:disabled{opacity:.5;cursor:not-allowed}
+.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:16px 0}
+.stat{background:#f5f8fb;border:1px solid #e3eaf1;border-radius:10px;padding:13px}.stat b{display:block;font-size:23px;color:#23496e}.stat span{font-size:11px;color:var(--muted)}
+.status{margin-top:12px;border-radius:9px;background:#edf5ff;color:#315b80;padding:11px 13px;line-height:1.45;overflow-wrap:anywhere}.status.good{background:#eaf7ef;color:#176b43}.status.warn{background:#fff5df;color:#805900}.status.error{background:#fde8e8;color:#a11b1b}
+.hidden{display:none!important}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:10px;margin-top:10px}
+table{border-collapse:collapse;width:100%;min-width:900px;background:white;border:1px solid #222}.firebase-table{width:100%;min-width:1100px;table-layout:fixed}.firebase-table th,.firebase-table td{text-align:center;padding:7px 5px;font-size:10px;line-height:1.2;white-space:normal;overflow-wrap:anywhere}.firebase-table th{font-size:9px;letter-spacing:0}.firebase-table td:nth-child(2),.firebase-table td:nth-child(3),.firebase-table td:nth-child(5){text-align:left}.firebase-table tbody tr:hover{background:#f5f9fd}.firebase-table th{position:sticky;top:0;z-index:1}.firebase-table .zone-cell{font-size:9px;color:#52667b}th,td{padding:8px 9px;border:1px solid #222;text-align:left;vertical-align:middle;font-size:12px}
+th{background:#f2f6fa;color:#536b83;font-size:10px;text-transform:uppercase;letter-spacing:.3px;position:sticky;top:0}
+.badge{display:inline-block;padding:5px 9px;border-radius:20px;background:#edf2f7;color:#52667b;font-size:11px;font-weight:bold}.badge.blue{background:#e8f2fb;color:#21669d}.badge.green{background:#e5f5ec;color:#176b43}.badge.amber{background:#fff4dc;color:#875b00}.tabs{display:flex;gap:7px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:10px;margin:16px 0}.tab-btn{background:#edf2f7;color:#52667b}.tab-btn.active{background:var(--navy);color:white}.tab-content{display:none}.tab-content.active{display:block}.dup-card{border:1px solid #f0d6a4;background:#fffaf0;border-radius:10px;padding:12px;margin:10px 0}.dup-type{font-weight:bold;color:#875b00}.dup-table{min-width:950px}.dup-table td{font-size:11px;border:1px solid #222}.section-title{text-align:center;font-size:12px;font-weight:bold;color:#234563;margin:16px 0 7px}.stats-table{min-width:700px}.stats-table th,.stats-table td{text-align:center;font-size:10px;padding:6px 5px;border:1px solid #222}.stats-table .row-label{text-align:left;min-width:180px}.note{font-size:11px;color:var(--muted);text-align:center;margin:12px 0}
+.small{font-size:11px;color:var(--muted)}footer{text-align:center;color:#8997a7;font-size:12px;padding:20px}
+@media(max-width:650px){main{width:calc(100% - 18px);margin-top:12px}.panel{padding:15px}.login{padding:22px}.toolbar{align-items:stretch}.toolbar>*{width:100%}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stat b{font-size:20px}}
+@media print{header,.no-print{display:none!important}body{background:#fff;color:#000}main{width:100%;margin:0}.panel{box-shadow:none;border:0;padding:0}table,th,td{border:1px solid #000!important;color:#000!important}th{background:#fff!important} .table-wrap{border:0;overflow:visible}}
+</style>
+</head>
+<body>
+<header><h1>CENSO ESCOLAR</h1><p>Escuela N.º 305 · Gral. José de San Martín · Gálvez · Administrador general 2026-2027</p></header>
+<main>
+<section class="panel login" id="loginPanel">
+ <div class="brand"><div class="mark">CE</div><div><strong>Censo Escolar</strong><span class="small">Consolidador general · Solo lectura</span></div></div>
+ <h2>Ingreso de administrador</h2>
+ <p class="muted">Ingresá con la cuenta administradora. Esta herramienta consulta Firebase y no modifica las bases.</p>
+ <form id="loginForm">
+  <div class="field"><label for="adminEmail">Correo del administrador</label><input id="adminEmail" type="email" autocomplete="username" placeholder="Correo de administrador" required></div>
+  <div class="field"><label for="password">Contraseña</label><input id="password" type="password" autocomplete="current-password" required></div>
+  <button class="primary" id="loginButton" type="submit" style="width:100%">Conectar como administrador</button>
+ </form>
+ <div id="loginStatus" class="status hidden"></div>
+</section>
+
+<section id="appPanel" class="hidden">
+ <div class="panel">
+  <div class="toolbar">
+   <div><div class="small">SESIÓN ADMINISTRATIVA</div><h2>Consolidación de bases</h2><div id="sessionLabel" class="muted"></div></div>
+   <div class="actions no-print"><button class="outline" id="refreshBtn">Actualizar desde Firebase</button><button class="outline" id="logoutBtn">Cerrar sesión</button></div>
+  </div>
+  <div class="status warn">Modo de solo lectura: no hay funciones para crear, editar, borrar ni sincronizar registros. Los datos se consultan directamente desde Firebase.</div>
+  <div class="grid">
+   <div class="stat"><b id="zoneCount">0</b><span>Zonas encontradas</span></div>
+   <div class="stat"><b id="recordCount">0</b><span>Registros leídos</span></div>
+   <div class="stat"><b id="validCount">0</b><span>Válidos para estadísticas</span></div>
+   <div class="stat"><b id="incompleteCount">0</b><span>Incompletos / excluidos</span></div>
+  </div>
+  <div class="toolbar no-print">
+   <div style="flex:1;min-width:220px"><label for="zoneSelect">Base que querés consultar</label><select id="zoneSelect"><option value="__all__">Todas las zonas · Base general</option></select></div>
+   <div class="actions"><button class="primary" id="viewBtn">Ver planilla y estadísticas</button><button class="dark" id="downloadBtn">Descargar informe HTML</button><button class="outline" id="pdfBtn">Imprimir / Guardar PDF</button></div>
+  </div>
+  <div id="loadStatus" class="status">Esperando la lectura de Firebase…</div>
+ </div>
+ <section class="panel hidden" id="resultPanel">
+  <div class="toolbar"><div><div class="small">RESULTADO DE LA CONSULTA</div><h2 id="resultTitle">Base general</h2><p class="muted" id="resultMeta"></p></div><span class="badge green" id="resultBadge">Solo lectura</span></div>
+  <div class="tabs no-print" role="tablist"><button class="tab-btn active" data-tab="detailTab">Planilla detallada</button><button class="tab-btn" data-tab="statsTab">Resumen estadístico</button><button class="tab-btn" data-tab="duplicatesTab">Posibles duplicados <span id="dupTabCount">0</span></button></div>
+  <section class="tab-content active" id="detailTab"><div class="toolbar"><h3>Planilla detallada</h3><span class="badge blue" id="detailCount"></span></div><div class="table-wrap" id="detailTable"></div></section>
+  <section class="tab-content" id="statsTab"><h3>Cuadros estadísticos</h3><div id="statistics"></div></section>
+  <section class="tab-content" id="duplicatesTab"><div class="toolbar"><div><h3>Detección de posibles duplicados</h3><p class="muted">Se comparan DNI, nombre completo, nombre + domicilio, apellido + fecha de nacimiento + domicilio y el mismo domicilio registrado en zonas diferentes. Son alertas para revisar, no eliminan ni modifican fichas.</p></div><button class="outline no-print" id="scanDuplicatesBtn">Analizar nuevamente</button></div><div id="duplicatesSummary" class="grid"></div><div id="duplicatesTable"></div></section>
+ </section>
+</section>
+</main>
+<footer>Censo Escolar · Consolidador administrativo · Lectura de Firebase sin escritura de datos censales.</footer>
+
+<script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-database-compat.js"></script>
+<script>
+"use strict";
+const firebaseConfig={
+ apiKey:"AIzaSyBKNTz65plVv9GKiqfYf8KyfEKDFURdHhs",
+ databaseURL:"https://censoescolar-aa1c1-default-rtdb.firebaseio.com",
+ authDomain:"censoescolar-aa1c1.firebaseapp.com",
+ projectId:"censoescolar-aa1c1",
+ storageBucket:"censoescolar-aa1c1.firebasestorage.app",
+ messagingSenderId:"714231344522",
+ appId:"1:714231344522:web:d4a7e419c3e3bcd5d6ec73"
+};
+firebase.initializeApp(firebaseConfig);
+const auth=firebase.auth(),db=firebase.database();
+const PERIOD="2026-27",REF_DATE="2027-06-30";
+const $=id=>document.getElementById(id);
+let allRows=[],zoneInfo=[],lastStats=null,currentUser=null,activatedUid=null,duplicatesViewed=false;
+
+function norm(s){return String(s??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim()}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function isCleared(v){const x=String(v??"").trim();return x==="CENSO_CAMPO_BORRADO"||x==="__CENSO_CAMPO_BORRADO__"||x==="__CENSO_CAMPO_BORRADO"||x==="CENSO_CAMPO_BORRADO__"}
+function clean(v){return v===undefined||v===null||isCleared(v)?"":v}
+function val(r,keys){for(const k of keys){const v=clean(r?.[k]);if(v!==""&&String(v).trim()!=="")return v}return ""}
+function dateISO(v){
+ if(v===null||v===undefined||v==="")return "";
+ let out="",raw=String(v).trim();
+ if(typeof v==="number"||/^\d{4,6}(?:\.\d+)?$/.test(raw)){const n=Number(v);if(n>=20000&&n<=80000)out=new Date(Date.UTC(1899,11,30)+Math.round(n*86400000)).toISOString().slice(0,10)}
+ if(!out){let m=raw.match(/^(\d{4}-\d{2}-\d{2})$/),d=raw.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/);if(m)out=m[1];else if(d)out=`${d[3]}-${d[2].padStart(2,"0")}-${d[1].padStart(2,"0")}`}
+ return validDate(out)?out:"";
+}
+function validDate(s){const m=String(s||"").match(/^(\d{4})-(\d{2})-(\d{2})$/);if(!m)return false;const y=+m[1],mo=+m[2],d=+m[3],dt=new Date(Date.UTC(y,mo-1,d));return y>=1900&&y<=2027&&dt.getUTCFullYear()===y&&dt.getUTCMonth()===mo-1&&dt.getUTCDate()===d}
+function birth(r){return dateISO(val(r,["fechaNacimiento","fechaNacimientoOriginal","fechaNac","fecha_nacimiento","fecha_nac","fecha nac","fecha de nacimiento","nacimiento"]))}
+function ageExact(v){const iso=dateISO(v);if(!iso)return null;const [y,m,d]=iso.split("-").map(Number),[ry,rm,rd]=REF_DATE.split("-").map(Number);let a=ry-y;if(rm<m||(rm===m&&rd<d))a--;return a>=0?a:null}
+function age(r){const a=ageExact(birth(r));return a!==null&&a<=18?a:null}
+function sex(r){const x=norm(val(r,["sexo","sex","genero","género"]));if(["f","femenino","mujer"].includes(x))return "F";if(["m","masculino","varon","hombre"].includes(x))return "M";return ""}
+function address(r){
+ let street=String(clean(r?.calle)||clean(r?.domicilioCalle)||"").trim(),number=String(clean(r?.altura)||clean(r?.domicilioAltura)||"").trim();
+ if(!street&&!number){const raw=String(clean(r?.domicilio)||clean(r?.domicilioTexto)||"").trim(),m=raw.match(/^(.*?)[, ]+((?:S\/?N)|(?:\d+[A-Za-z]?(?:\s*(?:bis|BIS))?))$/i);if(m){street=m[1].trim();number=m[2].trim()}else street=raw}
+ return {street,number};
+}
+function hasValue(v){const s=String(v??"").trim();return !!s&&!["-","—","seleccionar","seleccione","sin dato","no informado"].includes(s.toLowerCase())&&!!norm(s)}
+function education(r){
+ const sv=val(r,["escuela","concurrira","concurrirá","concurre","establecimiento","institucion","institución"]);
+ const gv=val(r,["gradoAnio","gradoAño","grado","anio","año","curso","gradoActual","grado_anio"]);
+ const sit=norm(val(r,["situacion","situación","estadoEscolar","estado escolar","condicionEscolar"]));
+ const school=hasValue(sv),grade=hasValue(gv),reasons=["falta edad","abandono","egreso","otra","no concurrira","no concurre","no asiste"];
+ const noSit=reasons.includes(sit),noGrade=["no concurrira","no concurre","no asiste"].includes(norm(gv)),reasonSchool=reasons.includes(norm(sv));
+ const validNon=(noSit||noGrade||reasonSchool)&&(noSit||reasonSchool||["falta edad","abandono","egreso","otra"].includes(sit));
+ return {complete:(school&&grade)||validNon,noAttend:noSit||noGrade||reasonSchool};
+}
+function validStats(r){return !!r&&["F","M"].includes(sex(r))&&validDate(birth(r))&&age(r)!==null}
+function ageIndex(a){if(a===null||a===undefined)return -1;if(a<=2)return 0;if(a<=14)return a-2;return a<=18?13:-1}
+const ageLabels=["0 a 2","3","4","5","6","7","8","9","10","11","12","13","14","15 a 18"];
+function schoolCat(r){const v=norm(val(r,["escuela","concurrira","concurrirá","concurre","establecimiento","institucion","institución"]));if(["egreso","egreso escolar","egreso 2026","egreso 2027"].includes(v))return 3;if(["abandono","abandono escolar","abandono 2026","abandono 2027"].includes(v))return 4;if(["falta edad","falta de edad"].includes(v))return 5;if(v==="305"||/\b305\b/.test(v))return 1;if(v&&!["egreso","abandono","falta edad","falta de edad"].includes(v))return 2;return -1}
+function disabilityCat(r){const v=norm(val(r,["tipoDiscapacidad","discapacidad"]));if(!v)return -1;if(v.includes("mental")||v.includes("intelect"))return 0;if(v.includes("audit"))return 1;if(v.includes("visual"))return 2;if(v.includes("mot"))return 3;return -1}
+function buildStats(rows){
+ const school=Array.from({length:6},()=>Array.from({length:14},()=>({v:0,t:0}))),totals=Array.from({length:6},()=>({v:0,t:0}));
+ const disability=Array.from({length:4},()=>Array.from({length:4},()=>({v:0,t:0}))),disTotal=Array.from({length:4},()=>({v:0,t:0}));
+ let incomplete=0,validCount=0,overAgeCount=0;
+ rows.forEach(r=>{
+  if(!validStats(r)){if(ageExact(birth(r))!==null&&ageExact(birth(r))>18)overAgeCount++;else incomplete++;return}
+  const a=age(r),ai=ageIndex(a);if(ai<0)return;validCount++;
+  const male=sex(r)==="M";school[0][ai].t++;totals[0].t++;if(male){school[0][ai].v++;totals[0].v++}
+  const cat=schoolCat(r),eligible=cat===3?(a>=15&&a<=18):cat===4?(a>=4&&a<=18):cat===5?(a>=0&&a<=3):(cat===1||cat===2);
+  if(cat>0&&eligible){school[cat][ai].t++;totals[cat].t++;if(male){school[cat][ai].v++;totals[cat].v++}}
+  const di=disabilityCat(r);if(di>=0){const gi=a<=2?0:a<=7?1:a<=12?2:a<=18?3:-1;if(gi>=0){disability[di][gi].t++;disTotal[gi].t++;if(male){disability[di][gi].v++;disTotal[gi].v++}}}
+ });
+ return {school,totals,disability:[...disability,{total:disTotal}],incomplete,overAgeCount,validCount};
+}
+const cats=["TOTAL RADIO ESCOLAR","ASISTEN A ESTA ESCUELA","ASISTEN A OTRA ESCUELA","NO ASISTEN POR EGRESO","NO ASISTEN POR ABANDONO","NO ASISTEN POR FALTA DE EDAD"];
+function statsHTML(st){
+ const head=`<thead><tr><th rowspan="2" class="row-label">SITUACIÓN ESCOLAR</th>${ageLabels.map(x=>`<th colspan="2">${x}</th>`).join("")}</tr><tr>${ageLabels.map(()=>"<th>V</th><th>T</th>").join("")}</tr></thead>`;
+ const sr=cats.map((n,i)=>`<tr><th class="row-label">${n}</th>${st.school[i].map(x=>`<td>${x.v}</td><td>${x.t}</td>`).join("")}</tr>`).join("");
+ const tr=cats.map((n,i)=>`<tr><th class="row-label">${n}</th><td>${st.totals[i].v}</td><td>${st.totals[i].t}</td></tr>`).join("");
+ const dn=["MENTAL","AUDITIVA","VISUAL","MOTRIZ","TOTAL"],dr=dn.map((n,i)=>{const a=i===4?st.disability[4].total:st.disability[i];return `<tr><th class="row-label">${n}</th>${a.map(x=>`<td>${x.v}</td><td>${x.t}</td>`).join("")}</tr>`}).join("");
+ return `<div class="section-title">EDADES · SITUACIÓN ESCOLAR</div><div class="table-wrap"><table class="stats-table">${head}<tbody>${sr}</tbody></table></div>
+ <div class="section-title">TOTALES</div><div class="table-wrap"><table class="stats-table totals"><thead><tr><th class="row-label">SITUACIÓN ESCOLAR</th><th>V</th><th>T</th></tr></thead><tbody>${tr}</tbody></table></div>
+ <div class="section-title">DISCAPACIDAD</div><div class="table-wrap"><table class="stats-table disability"><thead><tr><th rowspan="2" class="row-label">TIPO DE DISCAPACIDAD</th><th colspan="2">0 a 2</th><th colspan="2">3 a 7</th><th colspan="2">8 a 12</th><th colspan="2">13 a 18</th></tr><tr><th>V</th><th>T</th><th>V</th><th>T</th><th>V</th><th>T</th><th>V</th><th>T</th></tr></thead><tbody>${dr}</tbody></table></div>
+ <p class="note">V = varones (sexo M) · T = total. Incompletas excluidas: ${st.incomplete}. Sobreedad excluida: ${st.overAgeCount}. Válidas: ${st.validCount}.</p>`;
+}
+function rowName(r){return String(val(r,["apellido","apellidos"])||"").trim()}
+function rowSort(a,b){return rowName(a.r).localeCompare(rowName(b.r),"es")||String(val(a.r,["nombre","nombres"])).localeCompare(String(val(b.r,["nombre","nombres"])),"es")}
+function currentRows(){const z=$("zoneSelect").value;return allRows.filter(x=>z==="__all__"||x.zoneId===z).sort(rowSort)}
+function detailHTML(rows,withZone){
+ const zoneHead=withZone?'<th rowspan="2">ZONA</th>':"";
+ return `<table class="firebase-table data-table"><thead><tr><th rowspan="2">ORD</th><th rowspan="2">APELLIDO</th><th rowspan="2">NOMBRE</th><th rowspan="2">DNI</th><th rowspan="2" colspan="2">DOMICILIO</th><th rowspan="2">SEXO</th><th rowspan="2">EDAD</th><th rowspan="2">FECHA NAC.</th><th colspan="2">CONCURRIRÁ</th><th>SI NO CONCURRE</th><th rowspan="2">DISCAPACIDAD</th>${zoneHead}</tr><tr><th>ESCUELA</th><th>GRADO/AÑO</th><th>ÚLTIMO CURSO APROBADO</th></tr></thead><tbody>${rows.length?rows.map((x,i)=>{const r=x.r,a=address(r),b=birth(r),last=val(r,["ultimoCursoAprobado","ultimoCurso","ultimoAprobado","ultimoGradoAprobado"]);return `<tr><td>${i+1}</td><td>${esc(val(r,["apellido","apellidos"]))}</td><td>${esc(val(r,["nombre","nombres"]))}</td><td>${esc(val(r,["dni","dniOriginal","documento","nroDocumento","numeroDocumento"]))}</td><td>${esc(a.street)}</td><td>${esc(a.number)}</td><td>${esc(sex(r)||val(r,["sexo"])||"")}</td><td>${ageExact(b)??esc(val(r,["edad"]))}</td><td>${b?`${b.slice(8,10)}-${b.slice(5,7)}-${b.slice(2,4)}`:""}</td><td>${esc(val(r,["escuela","concurrira","concurrirá"]))}</td><td>${esc(val(r,["gradoAnio","gradoAño","grado"]))}</td><td>${esc(last)}</td><td>${esc(val(r,["tipoDiscapacidad","discapacidad"]))}</td>${withZone?`<td class="zone-cell">${esc(x.zoneLabel)}</td>`:""}</tr>`}).join(""):`<tr><td colspan="${withZone?14:13}">No hay registros para esta selección.</td></tr>`}</tbody></table>`;
+}
+function dniKey(r){const raw=String(val(r,["dni","dniOriginal","documento","nroDocumento","numeroDocumento"])).trim();const digits=raw.replace(/\D/g,"");return digits.length>=7&&digits.length<=9&&!/^0+$/.test(digits)?digits:""}
+function fullNameKey(r){const a=norm(val(r,["apellido","apellidos"])),n=norm(val(r,["nombre","nombres"]));return a&&n&&(`${a} ${n}`).length>=6?`${a} ${n}`:""}
+function addressKey(r){const a=address(r);return norm(`${a.street} ${a.number}`)}
+function findDuplicates(rows){
+ const pairs=new Map(),buckets={dni:new Map(),name:new Map(),nameAddress:new Map(),surnameBirthAddress:new Map(),addressDifferentZones:new Map()};
+ function addPair(index,other,type){if(other===index)return;const lo=Math.min(index,other),hi=Math.max(index,other),pairKey=`${lo}:${hi}`;let p=pairs.get(pairKey);if(!p){p={a:rows[lo],b:rows[hi],reasons:new Set()};pairs.set(pairKey,p)}p.reasons.add(type)}
+ function addBucket(type,key,index){if(!key)return;const m=buckets[type],list=m.get(key)||[];for(const other of list)addPair(index,other,type);list.push(index);m.set(key,list)}
+ rows.forEach((x,i)=>{const r=x.r,name=fullNameKey(r),addr=addressKey(r),surname=norm(val(r,["apellido","apellidos"])),dob=birth(r);addBucket("dni",dniKey(r),i);addBucket("name",name,i);if(name&&addr)addBucket("nameAddress",`${name}|${addr}`,i);if(surname&&dob&&addr)addBucket("surnameBirthAddress",`${surname}|${dob}|${addr}`,i);
+  // Un domicilio se considera comparable solo si tiene calle y altura; esta regla
+  // adicional alerta exclusivamente cuando las fichas pertenecen a zonas distintas.
+  const a=address(r),hasCompleteAddress=norm(a.street)&&norm(a.number);
+  if(hasCompleteAddress&&addr){const m=buckets.addressDifferentZones,list=m.get(addr)||[];for(const other of list)if(rows[other].zoneId!==x.zoneId)addPair(i,other,"addressDifferentZones");list.push(i);m.set(addr,list)}
+ });
+ const labels={dni:"DNI coincidente",name:"Mismo nombre y apellido",nameAddress:"Mismo nombre y domicilio",surnameBirthAddress:"Mismo apellido, nacimiento y domicilio",addressDifferentZones:"Mismo domicilio en zonas diferentes"};
+ return [...pairs.values()].map(p=>({...p,reasons:[...p.reasons].map(k=>labels[k])})).sort((a,b)=>a.a.zoneLabel.localeCompare(b.a.zoneLabel,"es"));
+}
+function duplicateHTML(pairs){
+ if(!pairs.length)return '<div class="status good">No se encontraron coincidencias con los criterios automáticos. Esto no garantiza que no existan duplicados con datos escritos de manera diferente.</div>';
+ return `<div class="table-wrap"><table class="dup-table"><thead><tr><th>Coincidencia</th><th>Menor A</th><th>DNI</th><th>Domicilio</th><th>Zona</th><th>Menor B</th><th>DNI</th><th>Domicilio</th><th>Zona</th></tr></thead><tbody>${pairs.map(p=>{const a=p.a.r,b=p.b.r,ad=address(a),bd=address(b);return `<tr><td><span class="badge amber">${esc(p.reasons.join(" · "))}</span></td><td>${esc(`${val(a,["apellido","apellidos"])} ${val(a,["nombre","nombres"])}`)}</td><td>${esc(val(a,["dni","dniOriginal","documento","nroDocumento","numeroDocumento"]))}</td><td>${esc(`${ad.street} ${ad.number}`)}</td><td>${esc(p.a.zoneLabel)}</td><td>${esc(`${val(b,["apellido","apellidos"])} ${val(b,["nombre","nombres"])}`)}</td><td>${esc(val(b,["dni","dniOriginal","documento","nroDocumento","numeroDocumento"]))}</td><td>${esc(`${bd.street} ${bd.number}`)}</td><td>${esc(p.b.zoneLabel)}</td></tr>`}).join("")}</tbody></table></div><p class="note">Se detectaron ${pairs.length} pares para revisión. Una misma ficha puede aparecer en más de un par.</p>`;
+}
+function activateTab(id){document.querySelectorAll(".tab-btn").forEach(b=>b.classList.toggle("active",b.dataset.tab===id));document.querySelectorAll(".tab-content").forEach(x=>x.classList.toggle("active",x.id===id))}
+function renderDuplicates(rows){const pairs=findDuplicates(rows);window.currentDuplicatePairs=pairs;$ ("dupTabCount").textContent=pairs.length;$ ("duplicatesSummary").innerHTML=`<div class="stat"><b>${pairs.length}</b><span>Pares posibles para revisar</span></div><div class="stat"><b>${pairs.filter(p=>p.reasons.includes("DNI coincidente")).length}</b><span>Con DNI coincidente</span></div><div class="stat"><b>${pairs.filter(p=>p.reasons.includes("Mismo nombre y apellido")).length}</b><span>Con nombre completo igual</span></div><div class="stat"><b>${pairs.filter(p=>p.reasons.includes("Mismo domicilio en zonas diferentes")).length}</b><span>Mismo domicilio entre zonas</span></div>`;$ ("duplicatesTable").innerHTML=duplicateHTML(pairs)}
+function renderSelection(){
+ const rows=currentRows(),z=$("zoneSelect").value,all=z==="__all__",st=buildStats(rows.map(x=>x.r));lastStats=st;
+ $("resultTitle").textContent=all?"Base general · todas las zonas":`Base de ${zoneInfo.find(x=>x.id===z)?.label||z}`;
+ $("resultMeta").textContent=`${rows.length} registros leídos · ${st.validCount} válidos para estadísticas · Edad al 30/06/2027${all?" · incluye columna ZONA":""}`;
+ $("detailTable").innerHTML=detailHTML(rows,all);
+ $("detailCount").textContent=`${rows.length} fichas`;
+ $("statistics").innerHTML=statsHTML(st);
+ duplicatesViewed=false;$ ("dupTabCount").textContent="Ver";$("duplicatesSummary").innerHTML="";$("duplicatesTable").innerHTML="";activateTab("detailTab");
+ $("resultPanel").classList.remove("hidden");
+ $("resultPanel").scrollIntoView({behavior:"smooth",block:"start"});
+}
+async function loadAll(){
+ $("refreshBtn").disabled=true;$("viewBtn").disabled=true;$("downloadBtn").disabled=true;$("pdfBtn").disabled=true;
+ $("loadStatus").className="status";$("loadStatus").textContent="Consultando /zonas y las bases de menores de cada zona…";
+ try{
+  const zonesSnap=await db.ref("zonas").once("value"),zones=zonesSnap.val()||{};
+  const ids=Object.keys(zones);
+  if(!ids.length)throw new Error("No se encontraron zonas en /zonas.");
+  const results=await Promise.all(ids.map(async zoneId=>{
+   const z=zones[zoneId]||{};
+   const snap=await db.ref(`censos/${PERIOD}/zonas/${zoneId}/menores`).once("value");
+   const data=snap.val()||{};
+   const label=`${zoneId}${z.radio?` · Radio ${z.radio}`:""}${z.equipoId?` · ${z.equipoId}`:""}`;
+   const records=Array.isArray(data)?data:Object.values(data);
+   return {zoneId,label,meta:z,records:records.filter(r=>r&&typeof r==="object"&&r.eliminado!==true&&r._eliminado!==true)};
+  }));
+  zoneInfo=results.map(x=>({id:x.zoneId,label:x.label,meta:x.meta,count:x.records.length}));
+  allRows=results.flatMap(x=>x.records.map(r=>({r,zoneId:x.zoneId,zoneLabel:x.label})));
+  $("zoneSelect").innerHTML='<option value="__all__">Todas las zonas · Base general</option>'+zoneInfo.map(z=>`<option value="${esc(z.id)}">${esc(z.label)} (${z.count})</option>`).join("");
+  $("zoneCount").textContent=zoneInfo.length;$("recordCount").textContent=allRows.length;
+  const st=buildStats(allRows.map(x=>x.r));$("validCount").textContent=st.validCount;$("incompleteCount").textContent=st.incomplete+st.overAgeCount;
+  $("loadStatus").className="status good";
+  $("loadStatus").textContent=`Lectura finalizada. Se consultaron ${zoneInfo.length} zonas y ${allRows.length} fichas. No se realizó ninguna escritura en Firebase.`;
+  $("resultPanel").classList.add("hidden");
+ }catch(e){
+  console.error(e);$("loadStatus").className="status error";
+  $("loadStatus").textContent="No se pudieron leer todas las bases. "+(e.message||e)+ " Verificá que las reglas de Realtime Database permitan al administrador leer /zonas y /censos/2026-27/zonas/*/menores. No se mostrarán resultados parciales como si fueran una base completa.";
+  allRows=[];zoneInfo=[];
+ }finally{$("refreshBtn").disabled=false;$("viewBtn").disabled=false;$("downloadBtn").disabled=false;$("pdfBtn").disabled=false}
+}
+function makeReportHTML(rows,all){
+ const st=buildStats(rows.map(x=>x.r)),title=all?"BASE GENERAL · TODAS LAS ZONAS":`BASE ${zoneInfo.find(z=>z.id===$("zoneSelect").value)?.label||""}`;
+ const detail=detailHTML(rows,all),statistics=statsHTML(st);
+ const now=new Date().toLocaleString("es-AR");
+ return `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Informe Censo Escolar 2026-2027</title><style>
+ :root{--navy:#183b63;--line:#000;--ink:#111}*{box-sizing:border-box}body{font:12px Arial,sans-serif;color:#111;margin:24px}header{border-bottom:3px solid #000;padding-bottom:12px;margin-bottom:18px}h1{font-size:22px;color:#183b63;margin:0 0 5px}h2{font-size:17px;color:#183b63;margin:22px 0 8px}h3{font-size:13px;color:#183b63}p{line-height:1.4}.meta{color:#333}.section{margin:20px 0 28px;page-break-inside:auto}.table-wrap{overflow:visible;margin:8px 0 16px}table{border-collapse:collapse;width:100%;min-width:0;table-layout:auto;border:1px solid #000}th,td{border:1px solid #000;padding:5px 6px;font-size:9px;vertical-align:top;overflow-wrap:anywhere;color:#000}th{background:#fff;color:#000;text-align:center}.firebase-table{width:100%;min-width:0;table-layout:fixed}.firebase-table th,.firebase-table td{font-size:8px;padding:4px 3px;text-align:center}.firebase-table td:nth-child(2),.firebase-table td:nth-child(3),.firebase-table td:nth-child(5){text-align:left}.firebase-table .zone-cell{font-size:8px}.stats-table{width:100%;min-width:0}.stats-table th,.stats-table td{font-size:8px;padding:4px 3px;text-align:center;border:1px solid #000}.stats-table .row-label{text-align:left}.dup-table{width:100%;min-width:0}.dup-table td{font-size:8px;border:1px solid #000}.section-title{text-align:center;font-weight:bold;color:#000;margin:14px 0 6px}.note{font-size:9px;color:#333;text-align:center;margin:10px 0}.badge{font-size:8px;font-weight:bold}.dup-card{border:1px solid #000;padding:8px}.status{padding:8px;border:1px solid #000;background:#fff;color:#000}.good{background:#fff}.amber{background:#fff;color:#000}.report-footer{border-top:1px solid #000;margin-top:24px;padding-top:8px;color:#333;font-size:9px}.stats-section{break-before:page;page-break-before:always}.duplicates-section{break-before:page;page-break-before:always}@page{size:A4 landscape;margin:12mm}@media print{body{margin:0}.section{break-inside:auto}thead{display:table-header-group}tr{break-inside:avoid}.stats-section,.duplicates-section{break-before:page;page-break-before:always}}
+ </style></head><body><header><h1>CENSO ESCOLAR · INFORME GENERAL 2026-2027</h1><div>Escuela N.º 305 · Gral. José de San Martín · Gálvez</div><p class="meta">${esc(title)} · ${rows.length} registros · Generado: ${esc(now)} · Edad de referencia: 30/06/2027</p></header>
+ <section class="section"><h2>1. Planilla detallada</h2>${detail}</section>
+ <section class="section stats-section"><h2>2. Resumen estadístico</h2>${statistics}</section>
+ <div class="report-footer">Documento generado desde el administrador general del Censo Escolar. Datos consultados en Firebase en modo de solo lectura.</div></body></html>`;
+}
+function downloadHTMLReport(rows,all){
+ const html=makeReportHTML(rows,all),blob=new Blob([html],{type:"text/html;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download=`censo_2026-27_${all?"base_general":$("zoneSelect").value}_informe.html`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+function printPDFReport(rows,all){
+ const w=window.open("","_blank");if(!w){alert("El navegador bloqueó la ventana de impresión. Permití las ventanas emergentes para este sitio y volvé a intentar.");return}
+ w.document.open();w.document.write(makeReportHTML(rows,all).replace("</body>","<script>window.addEventListener('load',()=>setTimeout(()=>window.print(),350));<\/script></body>"));w.document.close();
+}
+
+async function adminLogin(user){
+ if(activatedUid===user.uid)return;
+ activatedUid=user.uid;currentUser=user;
+ $("sessionLabel").textContent=`Cuenta: ${user.email||"administrador"} · sesión autenticada en Firebase`;
+ $("loginPanel").classList.add("hidden");$("appPanel").classList.remove("hidden");
+ try{await loadAll()}catch(e){activatedUid=null;throw e}
+}
+$("loginForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const email=$("adminEmail").value.trim(),password=$("password").value;
+ if(!email||!password){showLoginStatus("Completá el correo y la contraseña del administrador.","error");return}
+ $("loginButton").disabled=true;$("loginButton").textContent="Conectando…";
+ try{
+  await auth.setPersistence(firebase.auth.Auth.Persistence.NONE);
+  const cred=await auth.signInWithEmailAndPassword(email,password);
+  await adminLogin(cred.user);
+ }catch(err){
+  console.error(err);try{await auth.signOut()}catch(_){}
+  showLoginStatus("No se pudo conectar: "+(err.message||err),"error");
+ }finally{$("loginButton").disabled=false;$("loginButton").textContent="Conectar como administrador"}
+});
+function showLoginStatus(msg,kind){$("loginStatus").textContent=msg;$("loginStatus").className="status "+kind}
+$("refreshBtn").onclick=loadAll;
+$("viewBtn").onclick=renderSelection;
+$("zoneSelect").onchange=()=>{$("resultPanel").classList.add("hidden")};
+$("downloadBtn").onclick=()=>{if(!allRows.length){$("loadStatus").textContent="No hay datos cargados para generar el informe.";return}const rows=currentRows();downloadHTMLReport(rows,$("zoneSelect").value==="__all__")};
+$("pdfBtn").onclick=()=>{if(!allRows.length){$("loadStatus").textContent="No hay datos cargados para generar el informe.";return}const rows=currentRows();printPDFReport(rows,$("zoneSelect").value==="__all__")};
+document.querySelectorAll(".tab-btn").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.tab==="duplicatesTab"){if(!duplicatesViewed){duplicatesViewed=true;renderDuplicates(currentRows())}}else{duplicatesViewed=false;$("dupTabCount").textContent="Ver";$("duplicatesSummary").innerHTML="";$("duplicatesTable").innerHTML=""}activateTab(b.dataset.tab)}));
+$("scanDuplicatesBtn").onclick=()=>{duplicatesViewed=true;renderDuplicates(currentRows())};
+$("logoutBtn").onclick=async()=>{try{await auth.signOut()}finally{currentUser=null;activatedUid=null;allRows=[];zoneInfo=[];$("appPanel").classList.add("hidden");$("loginPanel").classList.remove("hidden");$("password").value="";$("adminEmail").value=""}};
+// No se restaura automáticamente una sesión anterior: siempre se solicita correo y contraseña al abrir el HTML.
+auth.signOut().catch(()=>{});
+</script>
+</body></html>
